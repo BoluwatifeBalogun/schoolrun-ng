@@ -1,0 +1,11 @@
+# Render blueprint: lets Render set the service up from this repository in one step
+services:
+  - type: web
+    name: schoolrun-ng
+    runtime: docker
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: GOOGLE_MAPS_KEY
+        sync: false

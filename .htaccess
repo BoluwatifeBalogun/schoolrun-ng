@@ -1,0 +1,9 @@
+# SchoolRun NG: send every request that is not a real asset to index.php
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(app|storage|database|docs)/ - [F,L]
+    RewriteRule ^config\.php$ - [F,L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
